@@ -8,10 +8,10 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const leadDir = path.resolve(process.env.LEAD_DIR || path.join(root, '.data/leads'));
 const publicOrigin = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : '';
-const retentionDays = Number(process.env.LEAD_RETENTION_DAYS || 30);
+export const retentionDays = Number(process.env.LEAD_RETENTION_DAYS || 30);
 if (!Number.isInteger(retentionDays) || retentionDays < 1) throw Error('LEAD_RETENTION_DAYS must be a positive integer');
-const config = JSON.parse(await readFile(path.join(root, 'config.json'), 'utf8'));
-const routes = {
+export const config = JSON.parse(await readFile(path.join(root, 'config.json'), 'utf8'));
+export const routes = {
   '/': ['越南岘港，独享出海工位', '了解越南岘港独享设备、本地网络、Claude 账号服务与远程接入。'],
   '/plans': ['方案与定价', '组合设备与订阅档位，估算预算并申请方案报价。'],
   '/account': ['账号服务', '了解专属账号的适配场景、使用资格与交付方式。'],
@@ -56,25 +56,32 @@ function normalize(data) {
     tier:choice(data.tier ?? data.plan?.tier ?? 'none',['none','pro','max','ultra']),
     quantity,message:field(data.message,3000,false),consent:true};
 }
-async function saveLead(req,res) {
+export async function saveLead(req,res) {
   if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host && req.headers.origin !== publicOrigin) fail(403,'invalid_origin');
   if (req.headers['content-type']?.split(';')[0] !== 'application/json') fail(415,'json_required');
-  const parts = [];
-  let bytes = 0;
-  for await (const chunk of req) {
-    bytes += chunk.length;
-    if (bytes > 16384) fail(413,'request_too_large');
-    parts.push(chunk);
+  let data = req.body;
+  if (data === undefined) {
+    const parts = [];
+    let bytes = 0;
+    for await (const chunk of req) {
+      bytes += chunk.length;
+      if (bytes > 16384) fail(413,'request_too_large');
+      parts.push(chunk);
+    }
+    data = Buffer.concat(parts).toString();
   }
-  let data;
-  try { data = JSON.parse(Buffer.concat(parts).toString()); } catch { fail(400,'invalid_json'); }
+  if (Buffer.byteLength(typeof data === 'string' ? data : JSON.stringify(data)) > 16384) fail(413,'request_too_large');
+  if (typeof data === 'string') {
+    try { data = JSON.parse(data); } catch { fail(400,'invalid_json'); }
+  }
   const lead = normalize(data);
   const key = data.requestId || randomUUID();
   if (typeof key !== 'string' || !/^[A-Za-z0-9_-]{8,100}$/.test(key)) fail(422,'invalid_request_id');
   const digest = createHash('sha256').update(key).digest('hex');
+  const record = {id:randomUUID(),createdAt:new Date().toISOString(),...lead};
+  if (process.env.VERCEL) return saveHostedLead(res,digest,record,lead);
   const target = path.join(leadDir,digest+'.json');
   const temporary = path.join(leadDir,randomUUID()+'.tmp');
-  const record = {id:randomUUID(),createdAt:new Date().toISOString(),...lead};
   await writeFile(temporary,JSON.stringify(record)+'\n',{flag:'wx',mode:0o600});
   try {
     await link(temporary,target);
@@ -86,6 +93,26 @@ async function saveLead(req,res) {
     send(res,200,{ok:true,id:old.id});
   } finally { await unlink(temporary); }
 }
+async function saveHostedLead(res,digest,record,lead) {
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  if (!url || !token) fail(503,'lead_storage_unavailable');
+  async function command(args) {
+    const response = await fetch(url,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(args),signal:AbortSignal.timeout(8000)});
+    if (!response.ok) fail(503,'lead_storage_unavailable');
+    const result = await response.json();
+    if (result.error) fail(503,'lead_storage_unavailable');
+    return result.result;
+  }
+  const key = 'nexus:lead:'+digest;
+  if (await command(['SET',key,JSON.stringify(record),'NX','EX',retentionDays*86400]) === 'OK') {
+    return send(res,201,{ok:true,id:record.id});
+  }
+  const prior = JSON.parse(await command(['GET',key]));
+  if (!prior) fail(503,'lead_storage_unavailable');
+  if (Object.keys(lead).some(k=>prior[k]!==lead[k])) fail(409,'request_id_conflict');
+  send(res,200,{ok:true,id:prior.id});
+}
 async function expireLeads() {
   const threshold = Date.now()-retentionDays*86400000;
   const files = await readdir(leadDir);
@@ -95,7 +122,7 @@ async function expireLeads() {
     catch (e) { if(e.code !== 'ENOENT') throw e; }
   }
 }
-async function page(res,route) {
+export async function renderPage(route) {
   let html = await readFile(path.join(root,'index.html'),'utf8');
   const [title,desc] = routes[route];
   const fullTitle = title + ' · Da Nang Nexus';
@@ -115,11 +142,8 @@ async function page(res,route) {
     if(image) social.push('<meta property="og:image" content="'+escapeHtml(new URL(image,publicOrigin).href)+'">');
   }
   html = html.replace(/<title\b[^>]*>[\s\S]*?<\/title>/i,'').replace(/<meta\s+name=["']description["'][^>]*>/ig,'').replace('</head>',social.join('\n')+'\n</head>');
-  send(res,200,html,'text/html; charset=utf-8');
+  return html;
 }
-await mkdir(leadDir,{recursive:true,mode:0o700});
-await expireLeads();
-setInterval(()=>expireLeads().catch(()=>console.error('Retention cleanup failed')),3600000).unref();
 const server = http.createServer(async(req,res) => {
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
@@ -139,7 +163,7 @@ const server = http.createServer(async(req,res) => {
     if (route !== pathname && Object.hasOwn(routes,route)) {
       res.writeHead(308,{Location:route+url.search}); return res.end();
     }
-    if (route === '/index.html' || Object.hasOwn(routes,route)) return await page(res,route === '/index.html'?'/':route);
+    if (route === '/index.html' || Object.hasOwn(routes,route)) return send(res,200,await renderPage(route === '/index.html'?'/':route),'text/html; charset=utf-8');
     const ext = path.extname(pathname);
     if (!Object.hasOwn(types,ext) || pathname.split('/').some(s=>s.startsWith('.')) || pathname.includes('\\')) return send(res,404,{ok:false,error:'not_found'});
     const target = path.resolve(root,'.'+pathname);
@@ -155,6 +179,11 @@ const server = http.createServer(async(req,res) => {
     if (!res.headersSent) send(res,status,{ok:false,error:e.status?e.message:status===404?'not_found':'server_error'});
   }
 });
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+await mkdir(leadDir,{recursive:true,mode:0o700});
+await expireLeads();
+setInterval(()=>expireLeads().catch(()=>console.error('Retention cleanup failed')),3600000).unref();
 const port = Number(process.env.PORT || 4173);
 const host = process.env.HOST || '127.0.0.1';
 server.listen(port,host,()=>console.log('Da Nang Nexus listening at http://'+host+':'+server.address().port));
+}

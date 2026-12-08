@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "functions": { "api/leads.js": { "includeFiles": "config.json" } },
+  "rewrites": [{ "source": "/api/config", "destination": "/site-config.json" }]
+}

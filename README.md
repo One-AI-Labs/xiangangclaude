@@ -57,3 +57,9 @@
 | 隐私说明 | Privacy notice | 了解咨询表单的数据用途和处理方式。 | How inquiry form data is used and handled. |
 | 服务说明 | Service terms | 下单前请与顾问核对最终服务范围。 | Confirm the final service scope with your advisor before ordering. |
 | Cookie 与统计 | Cookies & analytics | 了解本站偏好设置与使用统计。 | How site preferences and usage statistics work. |
+
+## Vercel 部署
+
+GitHub 的 main 分支使用仓库内的 vercel.json 构建。首页及各内容页发布为静态 HTML，只有 POST /api/leads 运行 Node 函数。SITE_URL 可指定正式域名。
+
+线上咨询记录使用 Upstash Redis REST。连接到本项目并设置 UPSTASH_REDIS_REST_URL、UPSTASH_REDIS_REST_TOKEN（也兼容 KV_REST_API_URL、KV_REST_API_TOKEN），然后重新部署。配置缺失时提交返回 503，表单保留输入；回执在写入成功后生成。记录按 LEAD_RETENTION_DAYS 自动过期。本地 npm start 仍使用私有文件目录。
