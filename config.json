@@ -1,0 +1,8 @@
+{
+  "pricing": {
+    "mode": "illustrative",
+    "currency": "USD",
+    "devices": {"base": 200, "advanced": 230},
+    "tiers": {"none": 0, "pro": null, "max": null, "ultra": null}
+  }
+}
