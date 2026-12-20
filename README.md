@@ -1,4 +1,4 @@
-# Da Nang Nexus · 岘港出海节点
+# 爱老师 · 岘港出海节点
 
 ## 本地预览
 
@@ -18,7 +18,7 @@
 
 ## 线索与统计
 
-`POST /api/leads` 接收姓名、联络渠道、联系方式、意向、设备档位、订阅档位、设备数、留言、来源页及隐私授权。每条有效提交作为单独 JSON 文件写入私有目录。文件中的 interest 用于按咨询、商务合作、渠道代理和批量采购筛选。以 requestId 重试可取得原回执，字段有变化时返回 409。运营人员通过服务器受控文件访问跟进；邮件通知、CRM 同步与第三方统计需确定服务商。
+`POST /api/leads` 接收姓名、联络渠道、联系方式、意向、设备档位、订阅档位、设备数、留言、来源页及隐私授权。每条有效提交作为单独 JSON 文件写入私有目录。文件中的 interest 用于按咨询、设备投资、商务合作、渠道代理和批量采购筛选。以 requestId 重试可取得原回执，字段有变化时返回 409。运营人员通过服务器受控文件访问跟进；邮件通知、CRM 同步与第三方统计需确定服务商。
 
 `metrics.js` 提供 `site:metric` 浏览器事件。事件包括浏览、方案浏览、导航、行动按钮、方案选择、计算器调整、发起咨询、成功提交。默认仅在当前页面分发，事件不携带姓名、账号、联系方式或留言；开启 DNT 或 GPC 时停用。线索提交结果以服务端回执为准。
 
@@ -26,7 +26,7 @@
 
 | 内容 | 维护位置 | 交付或替换依据 |
 | --- | --- | --- |
-| 品牌字标与图形 | logo.svg、app.js | 工作名 Da Nang Nexus，最终注册结果由品牌方核定 |
+| 品牌字标与图形 | brand.jpg、app.js | 工作名 爱老师，最终注册结果由品牌方核定 |
 | 首页主视觉 | rack.webp | 室内机柜与实体设备示意，后续可换经授权的现场照片 |
 | 机房与布线场景 | rack.webp | 机房设备示意图，真实设施与机位由运营方核实 |
 | 中英首页、导航与行动按钮 | app.js | 成对维护名称、说明和按钮动词 |
@@ -44,13 +44,14 @@
 
 | 页面 | English | 中文主张或说明 | English copy |
 | --- | --- | --- | --- |
-| 首页 | Home | 越南岘港，独享出海工位。 | A dedicated offshore workstation in Da Nang, Vietnam. |
+| 设备投资 | Hardware investment | 核对设备归属、运营成本和租金结算方式。 | Review ownership, operating costs and rental settlement terms. |
+| 首页 | Home | 在越南岘港，独享一台实体机。 | A dedicated offshore workstation in Da Nang, Vietnam. |
 | 产品方案与定价 | Plans & pricing | 选择设备与订阅，估算你的工位成本。 | Choose your hardware and subscription to estimate your workstation costs. |
 | 专属账号服务 | Dedicated accounts | 按使用场景选择订阅服务，每个账号仅供对应客户使用。 | Choose a subscription for your workload. Each account is dedicated to its assigned customer. |
 | 岘港机房与节点 | Da Nang node | 实体设备留在岘港，从自己的桌面连接。 | Physical hardware in Da Nang, accessible from your own desktop. |
 | 交付流程 | How delivery works | 从选择方案到首次接入，逐步核对每一项交付内容。 | From configuration to first connection, know what to check at each step. |
 | 常见问题 | Frequently asked questions | 了解租期、费用、账号与远程接入。 | Answers about rental terms, pricing, accounts and remote access. |
-| 关于岘港节点 | About Da Nang Nexus | 为需要长期独享海外工作环境的个人和团队，提供从设备到接入的服务。 | Dedicated overseas workspaces for individuals and teams, from hardware to remote access. |
+| 关于岘港节点 | About 爱老师 | 为需要长期独享海外工作环境的个人和团队，提供从设备到接入的服务。 | Dedicated overseas workspaces for individuals and teams, from hardware to remote access. |
 | 联系入驻 | Contact & onboarding | 告诉我们你的使用场景，我们会据此核对设备、档期和服务范围。 | Tell us about your workload so we can check hardware, availability and service scope. |
 | 开发者接入 | Developer access | 批量接入与控制台正在规划中。现阶段通过交付顾问领取远程连接指引。 | Batch provisioning and console access are planned. For now, your advisor provides remote connection instructions. |
 | 客户中心 | Customer center | 订单、租期与连接资料将在客户中心统一管理。 | Order details, rental terms and connection information will be available here. |

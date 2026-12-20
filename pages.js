@@ -2,10 +2,11 @@
   "use strict";
 
   const copy = {
+    invest: ["设备投资合作","Hardware investment","你可以出资购买电脑，放在岘港机房出租。具体机型、费用和租金分配方式，在采购前由双方商定。","Considering funding hardware for rental in Da Nang? Review ownership, running costs and rental settlement terms."],
     plans: [
       "产品方案与定价",
       "Plans & pricing",
-      "选择设备与订阅，估算你的工位成本。",
+      "选择机型和台数，查看每月租金。已有账号可选「仅设备」。",
       "Choose your hardware and subscription to estimate your workstation costs.",
     ],
     account: [
@@ -34,7 +35,7 @@
     ],
     about: [
       "关于岘港节点",
-      "About Da Nang Nexus",
+      "About 爱老师",
       "为需要长期独享海外工作环境的个人和团队，提供从设备到接入的服务。",
       "Dedicated overseas workspaces for individuals and teams, from hardware to remote access.",
     ],
@@ -111,19 +112,20 @@
       "base",
       "基础机型",
       "Base model",
-      "日常创作与轻量开发",
+      "写作、查资料、调试小型项目",
       "Everyday creation and development",
     ],
     [
       "advanced",
       "高阶机型",
       "Advanced model",
-      "持续开发与团队任务",
+      "日常编译、测试、同时运行多个项目",
       "Sustained development and team workloads",
     ],
   ];
   const interests = [
     ["consultation", "方案咨询", "Plan inquiry"],
+    ["investment","设备投资","Equipment investment"],
     ["partnership", "商务合作", "Business partnership"],
     ["reseller", "渠道代理", "Channel partnership"],
     ["bulk", "机位 / 批量采购", "Rack space / bulk orders"],
@@ -246,8 +248,12 @@
     return `<h2>${t(zh, en)}</h2>${english ? "" : `<p class="nx-sub">${en}</p>`}`;
   }
   function banner(route) {
-    const c = copy[route];
-    return `<nav class="nx-breadcrumb" aria-label="${t("当前位置", "Breadcrumb")}"><a href="#home">${t("首页", "Home")}</a><span aria-hidden="true">/</span>${t(c[0], c[1])}</nav>
+    const c = route === "contact" && interest === "investment"
+      ? ["咨询设备投资","Equipment investment inquiry","留下联系方式和计划投入的设备数量，方便顾问与你核对合作条件。","Share your contact details and expected device count to discuss the terms."]
+      : copy[route];
+    const breadcrumb = `<nav class="nx-breadcrumb" aria-label="${t("当前位置", "Breadcrumb")}"><a href="#home">${t("首页", "Home")}</a><span aria-hidden="true">/</span>${t(c[0], c[1])}</nav>`;
+    if (route === "invest") return breadcrumb;
+    return `${breadcrumb}
       <header class="nx-pagehead">${english ? "" : `<span class="nx-overline">${c[1]}</span>`}<h1>${t(c[0], c[1])}</h1><p>${t(c[2], c[3])}</p></header>`;
   }
   function group(zh, en, body) {
@@ -268,14 +274,11 @@
   function chosen(list, key) {
     return list.find((item) => item[0] === key) || list[0];
   }
-  function diagram() {
-    return '<div class="nx-device" aria-hidden="true"><i></i><b></b></div>';
-  }
   function plans() {
     const deviceChoices = devices
       .map(
         (x) =>
-          `<label class="nx-choice"><input type="radio" name="nx-device" value="${x[0]}" ${selection.device === x[0] ? "checked" : ""}>${diagram()}<span class="nx-choice-copy"><b>${label(x)}</b><span>${desc(x)}</span><small>${t("芯片 / 内存 / 存储待确认", "Chip / memory / storage to be confirmed")}</small></span></label>`,
+          `<label class="nx-choice"><input type="radio" name="nx-device" value="${x[0]}" ${selection.device === x[0] ? "checked" : ""}><span class="model-photo ${x[0]}" aria-hidden="true"></span><span class="nx-choice-copy"><b>${label(x)}</b><span>${desc(x)}</span><small>${t("芯片 / 内存 / 存储待确认", "Chip / memory / storage to be confirmed")}</small></span></label>`,
       )
       .join("");
     const tierChoices = tiers
@@ -300,9 +303,9 @@
         ? t("申请报价", "Request a quote")
         : selection.tier === "max"
           ? t("联系顾问", "Talk to an advisor")
-          : t("开始使用", "Get started");
+          : t("咨询这套配置", "Ask about this setup");
     get("nx-summary").innerHTML =
-      `<small class="nx-overline">${t("方案摘要 · CONFIGURATION", "CONFIGURATION")}</small><h2>${label(chosen(devices, selection.device))}</h2><p>${label(chosen(tiers, selection.tier))} · ${n} ${t("台", "×")}</p><dl><div><dt>${t("设备月租小计", "Monthly hardware subtotal")}</dt><dd>${price(validRate(d) ? d * n : null)}</dd></div><div><dt>${t("订阅月费小计", "Monthly subscriptions")}</dt><dd>${price(validRate(s) ? s * n : null)}</dd></div><div><dt>${t("押金与结算币种", "Deposit & settlement")}</dt><dd>${t("待确认", "Pending")}</dd></div></dl><div class="nx-total"><span>${t("预计每月合计", "Estimated monthly total")}</span><strong>${price(total)}</strong></div><p class="nx-note">${t("设备金额仅为参考测算。订阅费未定时，合计需由顾问报价确认。", "Hardware figures are illustrative. An advisor will quote the total when subscription fees are pending.")}</p>${cta("contact?interest=consultation", action)}`;
+      `<small class="nx-overline">${t("费用明细", "CONFIGURATION")}</small><h2>${label(chosen(devices, selection.device))}</h2><p>${label(chosen(tiers, selection.tier))} · ${n} ${t("台", "×")}</p><dl><div><dt>${t("设备月租小计", "Monthly hardware subtotal")}</dt><dd>${price(validRate(d) ? d * n : null)}</dd></div><div><dt>${t("订阅月费小计", "Monthly subscriptions")}</dt><dd>${price(validRate(s) ? s * n : null)}</dd></div><div><dt>${t("押金与结算币种", "Deposit & settlement")}</dt><dd>${t("待确认", "Pending")}</dd></div></dl><div class="nx-total"><span>${t("预计每月合计", "Estimated monthly total")}</span><strong>${price(total)}</strong></div><p class="nx-note">${t("设备月租为参考价。选配账号后，顾问会另行确认订阅费和总价。", "Hardware figures are illustrative. An advisor will quote the total when subscription fees are pending.")}</p>${cta("contact?interest=consultation", action)}`;
   }
   function tierCards() {
     return tiers
@@ -368,7 +371,7 @@
       group(
         "越南岘港，独享出海工位",
         "A dedicated workstation in Da Nang, Vietnam",
-        `<p class="nx-intro">${t("Da Nang Nexus 将设备部署在越南岘港，把实体设备、本地网络和远程桌面组合成一套可按月租用的工作环境。个人创作者、开发者和团队可以按项目需要选择设备与账号服务。", "Da Nang Nexus brings hardware, local connectivity and remote desktop access together in Da Nang, Vietnam. Creators, developers and teams can configure a monthly workspace around their projects.")}</p>`,
+        `<p class="nx-intro">${t("爱老师 将设备部署在越南岘港，把实体设备、本地网络和远程桌面组合成一套可按月租用的工作环境。个人创作者、开发者和团队可以按项目需要选择设备与账号服务。", "爱老师 brings hardware, local connectivity and remote desktop access together in Da Nang, Vietnam. Creators, developers and teams can configure a monthly workspace around their projects.")}</p>`,
       ) +
       group(
         "服务原则",
@@ -489,7 +492,11 @@ USER=&lt;assigned-user&gt;</code></pre><button class="nx-button nx-outline" type
       <div class="nx-full">${field("message", t("留言需求（选填）", "Message (optional)"), `<textarea id="nx-message" name="message" rows="4" maxlength="3000" placeholder="${t("项目场景、计划租期或其他需求", "Project, rental period or other requirements")}">${escape(draft.message)}</textarea>`)}</div></div>
       <label class="nx-consent"><input id="nx-consent" type="checkbox" name="consent" required ${draft.consent ? "checked" : ""} aria-describedby="nx-consent-error"><span>${t("我已阅读", "I have read the")} <a href="#privacy">${t("隐私说明", "privacy notice")}</a>${t("，同意为本次咨询提供以上信息。", " and consent to the use of these details for this inquiry.")}</span></label>
       <small class="nx-error" id="nx-consent-error"></small><p class="nx-error" id="nx-status" role="status"></p><button class="nx-button" id="nx-submit" type="submit" ${pending ? "disabled" : ""}>${pending ? t("正在提交…", "Submitting…") : t("提交咨询", "Send inquiry")} <span aria-hidden="true">↗</span></button></form>
-      <aside class="nx-aside"><small class="nx-overline">ONBOARDING</small><h2>${t("提交之后", "What happens next")}</h2><ol>${[
+      <aside class="nx-aside"><small class="nx-overline">ONBOARDING</small><h2>${t("提交之后", "What happens next")}</h2><ol>${(interest === "investment" ? [
+        t("核对意向机型、数量与预算。","Review hardware, quantities and budget."),
+        t("沟通机房托管、运维和空置成本。","Discuss hosting, maintenance and vacancy costs."),
+        t("逐项确认产权、结算和退出条款。","Review ownership, settlement and exit terms.")
+      ] : [
         t(
           "顾问根据你的使用场景核对设备与订阅档位。",
           "An advisor reviews your hardware and subscription needs.",
@@ -502,11 +509,11 @@ USER=&lt;assigned-user&gt;</code></pre><button class="nx-button nx-outline" type
           "双方确认订单后，安排设备与首次接入。",
           "After the order is confirmed, we arrange hardware and your first connection.",
         ),
-      ]
+      ])
         .map((v, i) => `<li><small>0${i + 1}</small><p>${v}</p></li>`)
         .join(
           "",
-        )}</ol><a href="#delivery">${t("了解交付流程", "Explore delivery")} ↗</a></aside></div>`;
+        )}</ol>${interest === "investment" ? cta("invest",t("查看合作说明","Review terms"),true) : cta("delivery",t("了解交付流程","Explore delivery"),true)}</aside></div>`;
   }
   function track(type, detail = {}) {
     window.dispatchEvent(
@@ -607,7 +614,21 @@ USER=&lt;assigned-user&gt;</code></pre><button class="nx-button nx-outline" type
         telegram: "@username",
       }[f.channel.value];
     }
+    function updatePurpose() {
+      const investing = interest === "investment";
+      const tier = form.elements.tier;
+      tier.closest(".nx-field").hidden = investing;
+      tier.disabled = investing;
+      form.elements.message.placeholder = investing ? t("计划采购的设备、预算或希望了解的合作条款","Hardware, budget or terms you want to discuss") : t("项目场景、计划租期或其他需求","Project, rental period or other requirements");
+    }
     save();
+    updatePurpose();
+    form.elements.interest.onchange = () => {
+      save();
+      history.replaceState(history.state,"","#contact?interest="+interest);
+      window.renderPage("contact",english);
+      get("nx-interest").focus();
+    };
     form.addEventListener("input", (e) => {
       save();
       if (e.target.hasAttribute("aria-invalid")) fieldError(e.target);
@@ -631,6 +652,7 @@ USER=&lt;assigned-user&gt;</code></pre><button class="nx-button nx-outline" type
         source = sessionStorage.getItem("nexusLeadSource") || source;
       } catch {}
       const payload = { ...draft, ...selection, interest, source };
+      if (interest === "investment") payload.tier = "none";
       const serialized = JSON.stringify(payload);
       if (requestBody !== serialized || !requestId) {
         requestId =
@@ -679,7 +701,30 @@ USER=&lt;assigned-user&gt;</code></pre><button class="nx-button nx-outline" type
       }
     };
   }
+  function invest() {
+    const topics = [
+      ["电脑归谁所有？","Purchase and ownership","采购前，双方约定由谁购买、发票开给谁，以及如何凭设备序列号验收。","Discuss quantity, hardware budget, ownership documents and acceptance checks."],
+      ["空置时也要付费吗？","Hosting and operations","机位、电费、网络和维修可能分别计费。签约前需列明哪些费用在设备闲置时仍要支付。","Agree on rack, power, network and repair costs, including charges during idle periods."],
+      ["租金怎么分，设备怎么取回？","Settlement and exit","双方在合同中约定租金分配比例、对账周期，以及结束合作后设备的取回或转让方式。","Review rent calculations, statement dates and options to collect or transfer the equipment."]
+    ];
+    const [title, name, description, detail] = copy.invest;
+    return `<header class="investment-hero">
+      <div>
+        <h1>${t(title, name)}</h1>
+        <p>${t(description, detail)}</p>
+        ${cta("contact?interest=investment", t("咨询设备投资", "Discuss equipment investment"))}
+      </div>
+      <figure>
+        <img src="/rack.webp" alt="${t("机架上排列的实体电脑", "Computers mounted in racks")}">
+        <figcaption>${t("室内机房示意", "Illustrative facility")}</figcaption>
+      </figure>
+    </header>` + group("合作条款","Investment terms",
+      `<dl class="terms-list">${topics.map(([zh,en,body,detail])=>`<div><dt>${t(zh,en)}</dt><dd>${t(body,detail)}</dd></div>`).join('')}</dl>
+      <p class="nx-intro">${t("设备可能空置、折旧或需要维修，实际收益会随出租情况和成本变化。具体权责与结算方式以双方签署的协议为准。","Vacancy, depreciation and repairs can affect returns. Responsibilities and settlement terms are set out in the signed agreement.")}</p>
+      ${cta("contact?interest=investment",t("咨询设备投资","Discuss equipment investment"))}`);
+  }
   const renderers = {
+    invest,
     plans,
     account,
     node: nodePage,
@@ -698,9 +743,17 @@ USER=&lt;assigned-user&gt;</code></pre><button class="nx-button nx-outline" type
     const models = devices.map(([id,zh,eng,summary,englishSummary]) => {
       const amount = pricing.devices[id];
       const rate = validRate(amount) ? new Intl.NumberFormat(en ? 'en-US':'zh-CN',{style:'currency',currency:pricing.currency,maximumFractionDigits:0}).format(amount) : word('待报价','On request');
-      return `<a class="home-model" href="#plans?device=${id}"><span class="model-symbol" aria-hidden="true">${diagram()}</span><div><h3>${word(zh,eng)}</h3><p>${word(summary,englishSummary)}</p><span class="model-price">${rate} <small>${word('/ 月 · 设备参考价','/ month · indicative')}</small></span></div><span class="model-arrow" aria-hidden="true">↗</span></a>`;
+      return `<a class="home-model" href="#plans?device=${id}">
+        <h3>${word(zh,eng)}</h3><p>${word(summary,englishSummary)}</p>
+        <span class="model-price">${rate} <small>${word('/ 月','/ month')}</small></span>
+        <span class="choose">${word('选这款','Select')} <span aria-hidden="true">→</span></span>
+      </a>`;
     }).join('');
-    return `<section class="shell home-plans" aria-labelledby="compare-title"><div><div class="eyebrow"><i></i>WORKSTATIONS</div><h2 id="compare-title">${word('选择你的实体工位','Choose your workstation')}</h2><p>${word('先选机型，再搭配账号和台数。','Choose hardware, then add accounts and devices.')}</p></div><div class="home-models">${models}</div></section>`;
+    return `<section class="rental-list"><div class="shell home-plans" aria-labelledby="compare-title">
+      <h2 id="compare-title">${word('设备月租','Monthly rentals')}</h2>
+      <div class="home-models">${models}</div>
+      <p class="rate-note">${word('以上为单台设备参考价，Claude 订阅费另计。','Indicative rates per computer. Claude subscriptions are billed separately.')}</p>
+    </div></section>`;
   };
   window.renderPage = (route, en = false) => {
     route = String(route).replace(/^#\/?/, "").split("?")[0];
@@ -721,10 +774,11 @@ USER=&lt;assigned-user&gt;</code></pre><button class="nx-button nx-outline" type
         "interest",
       );
       if (i && interests.some((a) => a[0] === i)) interest = i;
+      else if (!i && interest === "investment") interest = "consultation";
     }
     const node = get("content");
     node.innerHTML = `<div class="nx-page">${banner(route)}${renderers[route]()}</div>`;
-    document.title = `${t(copy[route][0], copy[route][1])} · Da Nang Nexus`;
+    document.title = `${t(copy[route][0], copy[route][1])} · 爱老师`;
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", t(copy[route][2], copy[route][3]));
@@ -760,7 +814,7 @@ USER=&lt;assigned-user&gt;</code></pre><button class="nx-button nx-outline" type
         c.pricing.tiers
       ) {
         pricing = c.pricing;
-        const comparison = document.querySelector(".home-plans");
+        const comparison = document.querySelector(".rental-list");
         if (comparison) comparison.outerHTML = window.homePlanComparison(document.documentElement.lang === "en");
         if (get("nx-summary")) updateSummary();
       }

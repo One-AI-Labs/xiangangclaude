@@ -13,12 +13,13 @@ if (!Number.isInteger(retentionDays) || retentionDays < 1) throw Error('LEAD_RET
 export const config = JSON.parse(await readFile(path.join(root, 'config.json'), 'utf8'));
 export const routes = {
   '/': ['越南岘港，独享出海工位', '了解越南岘港独享设备、本地网络、Claude 账号服务与远程接入。'],
+  '/invest': ['设备投资合作', '了解越南岘港实体设备投资、机房托管、成本及合作流程。'],
   '/plans': ['方案与定价', '组合设备与订阅档位，估算预算并申请方案报价。'],
   '/account': ['账号服务', '了解专属账号的适配场景、使用资格与交付方式。'],
   '/node': ['岘港节点', '了解越南岘港节点的设备部署、网络与租期支持。'],
   '/delivery': ['交付流程', '查看从选方案、人工核单到首次远程连接的六个步骤。'],
   '/faq': ['常见问题', '查找租期、续租、费用、远程桌面与账户说明。'],
-  '/about': ['关于我们', '了解 Da Nang Nexus 的服务理念与业务范围。'],
+  '/about': ['关于我们', '了解 爱老师 的服务理念与业务范围。'],
   '/contact': ['联系入驻', '提交咨询、合作、渠道代理或设备批量采购需求。'],
   '/developer': ['开发者接入', '查看接入资料与后续开放规划。'],
   '/client': ['客户中心', '了解客户中心开放规划与当前联络方式。'],
@@ -125,7 +126,7 @@ async function expireLeads() {
 export async function renderPage(route) {
   let html = await readFile(path.join(root,'index.html'),'utf8');
   const [title,desc] = routes[route];
-  const fullTitle = title + ' · Da Nang Nexus';
+  const fullTitle = title + ' · 爱老师';
   const image = process.env.SHARE_IMAGE_PATH || '/rack.webp';
   const social = [
     '<title>'+fullTitle+'</title>',
@@ -133,7 +134,7 @@ export async function renderPage(route) {
     '<meta property="og:title" content="'+fullTitle+'">',
     '<meta property="og:description" content="'+desc+'">',
     '<meta property="og:type" content="website">',
-    '<meta property="og:site_name" content="Da Nang Nexus">',
+    '<meta property="og:site_name" content="爱老师">',
     '<meta property="og:locale" content="zh_CN">',
     '<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name:fullTitle,description:desc,inLanguage:'zh-CN',...(publicOrigin?{url:publicOrigin+route}:{})})+'</script>'
   ];
@@ -185,5 +186,5 @@ await expireLeads();
 setInterval(()=>expireLeads().catch(()=>console.error('Retention cleanup failed')),3600000).unref();
 const port = Number(process.env.PORT || 4173);
 const host = process.env.HOST || '127.0.0.1';
-server.listen(port,host,()=>console.log('Da Nang Nexus listening at http://'+host+':'+server.address().port));
+server.listen(port,host,()=>console.log('爱老师 listening at http://'+host+':'+server.address().port));
 }

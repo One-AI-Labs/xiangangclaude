@@ -1,4 +1,5 @@
 const names = {
+  invest: ["设备投资", "Invest"],
   home: ["首页", "Home"],
   plans: ["产品方案", "Plans"],
   account: ["账号服务", "Accounts"],
@@ -38,7 +39,7 @@ const ic = (name) =>
   shapes[name] +
   "</svg>";
 const brand = () =>
-  '<a class="brand" href="#home"><img src="/logo.svg" alt=""><span>Da Nang <b>Nexus</b></span></a>';
+  '<a class="brand" href="#home"><img src="/brand.jpg" alt="爱老师 · 离岸算力远程数字环境服务商"></a>';
 const navlink = (r, current) =>
   "<a " +
   (current === r ? 'aria-current="page"' : "") +
@@ -56,121 +57,35 @@ const action = (r, label, primary = false, icon = "arrow") =>
   label +
   ic(icon) +
   "</a>";
-const eyebrow = (t) => '<div class="eyebrow"><i></i>' + t + "</div>";
-const features = [
-  [
-    "box",
-    "实体独享部署",
-    "Dedicated hardware",
-    "按租期分配独立实体设备，整机资源由你独享。",
-    "A physical machine reserved for you throughout your lease.",
-    "plans",
-  ],
-  [
-    "shield",
-    "独立使用环境",
-    "Private environment",
-    "专属桌面与独立账号，为项目划清使用边界。",
-    "A dedicated desktop and account for your project.",
-    "account",
-  ],
-  [
-    "globe",
-    "岘港本地节点",
-    "Da Nang node",
-    "设备落地越南岘港，通过远程桌面连接本地环境。",
-    "Connect remotely to equipment hosted in Da Nang.",
-    "node",
-  ],
-  [
-    "layers",
-    "按需组合方案",
-    "Flexible setup",
-    "从个人工位到多机协作，按需求组合设备与服务。",
-    "Choose the right devices and services for your team.",
-    "plans",
-  ],
-];
 function homepage() {
-  return (
-    '<section class="hero"><div class="scene"></div><div class="heroInner"><div class="heroCopy">' +
-    eyebrow("DA NANG · VIETNAM") +
-    "<h1>" +
-    tx(
-      "越南岘港，<br><em>独享出海工位。</em>",
-      "Your workstation<br><em>in Da Nang.</em>",
-    ) +
-    '</h1><p class="subtitle">' +
-    tx(
-      "A dedicated offshore workstation in Da Nang, Vietnam.",
-      "越南岘港，独享出海工位。",
-    ) +
-    '</p><p class="intro">' +
-    tx(
-      '设备部署在岘港机房，租期内整机由你独享。<br class="desktopBreak">从自己的电脑远程接入，按需选配 Claude 账号。',
-      "Rent a dedicated machine in Da Nang. Connect from your own computer and add a Claude account if needed.",
-    ) +
-    '</p><div class="actions">' +
-    action("plans", tx("配置我的工位", "Configure my workstation"), true) +
-    action("contact", tx("联系顾问", "Contact an advisor"), false, "external") +
-    '</div></div><div class="maptag"><span class="dot"></span> DA NANG NODE</div></div><div class="heroFoot"><span>' +
-    ic("pin") +
-    "16.05° N &nbsp; 108.20° E</span><span>SERVER ROOM <i></i> " +
-    tx("室内机房示意", "ILLUSTRATIVE VIEW") +
-    '</span></div></section>' + window.homePlanComparison(english) + '<section class="overview shell">' +
-    eyebrow("SERVICE OVERVIEW") +
-    '<div class="sectiontop"><h2>' +
-    tx("一站式出海服务", "Your offshore setup") +
-    '</h2><a href="#delivery">' +
-    tx("了解交付流程", "View delivery process") +
-    ic("arrow") +
-    '</a></div><div class="featuregrid">' +
-    features
-      .map(
-        ([icon, z, e, desc, de, r]) =>
-          '<a class="feature" href="#' +
-          r +
-          '"><span class="tileicon">' +
-          ic(icon) +
-          "</span><h3>" +
-          tx(z, e) +
-          "</h3><small>" +
-          tx(e, z) +
-          "</small><p>" +
-          tx(desc, de) +
-          "</p></a>",
-      )
-      .join("") +
-    '</div></section><section class="lower nodeShow shell"><figure><img loading="lazy" src="/rack.webp" alt="' +
-    tx("机房设备示意", "Illustrative equipment rack") +
-    '"><figcaption>' +
-    tx("机房场景示意", "Illustrative facility scene") +
-    "</figcaption></figure><div>" +
-    eyebrow("DA NANG NODE") +
-    "<h2>" +
-    tx("连接岘港的实体工位", "Connect to Da Nang") +
-    "</h2><p>" +
-    tx(
-      "从设备选配到首次连接，了解你的工位如何交付。",
-      "From hardware selection to your first remote session.",
-    ) +
-    "</p>" +
-    action("node", tx("查看节点", "Explore the node"), false, "external") +
-    '</div></section><section class="lower shell"><div><h2>' +
-    tx("为你的项目配置工位", "Configure your workstation") +
-    '</h2></div><div class="actions">' +
-    action("contact", tx("立即咨询", "Get in touch"), true) +
-    action("contact?interest=partnership", tx("商务合作", "Partnerships")) +
-    "</div></section>"
-  );
+  return `<section class="showcase shell">
+    <div class="intro-copy">
+      <h1>${tx("在岘港租一台<br>自己的电脑","Rent a dedicated<br>computer in Da Nang")}</h1>
+      <p>${tx("电脑放在越南岘港的机房里。你用自己的电脑远程登录，租期内整台机器只供你使用。","Your computer stays in our Da Nang facility. Connect from your own desktop and have the machine to yourself for the entire lease.")}</p>
+      <div class="actions">${action("plans",tx("查看机型和月租","View rental plans"),true)}
+        <a href="#invest">${tx("我想投资设备","Invest in hardware")}</a>
+      </div>
+    </div>
+    <figure><img fetchpriority="high" src="/computers.jpg" alt="${tx("银色桌面电脑的正面和背面","Front and rear views of a compact computer")}"><figcaption>${tx("设备示意图","Illustrative hardware")}</figcaption></figure>
+  </section>
+  ${window.homePlanComparison(english)}
+  <section class="shell visit">
+    <figure><img loading="lazy" src="/rack.webp" alt="${tx("机架上的电脑","Computers mounted in racks")}"><figcaption>${tx("室内机房示意","Illustrative facility")}</figcaption></figure>
+    <div><h2>${tx("租好后，怎么用？","How do I get connected?")}</h2>
+    <p>${tx("顾问会发给你连接资料和操作指引。第一次打开远程桌面时，你可以核对机型、内存和租期。","Your advisor sends connection details and instructions. Check the model, memory and lease dates the first time you sign in.")}</p>
+    <p>${tx("已有 Claude 账号，可以直接用自己的。需要订阅时，再和顾问确认档位和费用。","You can use your own Claude account. If you need a subscription, ask your advisor about plans and fees.")}</p>
+    <nav><a href="#node">${tx("岘港机房","Facility")}</a><a href="#delivery">${tx("交付流程","Delivery")}</a><a href="#account">${tx("账号服务","Accounts")}</a></nav></div>
+  </section>
+  <section class="shell closing"><h2>${tx("团队租用与合作","Team rentals and partnerships")}</h2>${action("contact?interest=bulk",tx("多台租用询价","Request a quote"),true)}<a href="#contact?interest=partnership">${tx("商务合作","Partnerships")}</a></section>`;
 }
 function draw() {
   const route =
     location.hash.slice(1).split("?")[0] ||
     location.pathname.split("/")[1] ||
     "home";
+  document.body.dataset.route = route;
   document.documentElement.lang = english ? "en" : "zh-CN";
-  let top = ["home", "plans", "account", "node", "delivery", "faq", "about"];
+  let top = ["home", "plans", "invest", "account", "node", "delivery", "faq"];
   document.querySelector("#header").innerHTML =
     '<div class="navinner">' +
     brand() +
@@ -200,9 +115,11 @@ function draw() {
   };
   if (route === "home" || !names[route])
     document.querySelector("#content").innerHTML = homepage();
-  else window.renderPage(route, english);
+  else {
+    window.renderPage(route, english);
+  }
   document.title =
-    (names[route] ? tx(...names[route]) : "Home") + " · Da Nang Nexus";
+    (names[route] ? tx(...names[route]) : "Home") + " · 爱老师";
   document.querySelector("#footer").innerHTML =
     '<div class="shell footinner">' +
     brand() +
@@ -214,8 +131,8 @@ function draw() {
   document.querySelector("#mobileTabs").innerHTML = [
     "home",
     "plans",
-    "developer",
-    "client",
+    "invest",
+    "contact",
   ]
     .map(
       (r, i) =>
@@ -224,7 +141,7 @@ function draw() {
         '" ' +
         (r === route ? 'aria-current="page"' : "") +
         ">" +
-        ic(["home", "grid", "code", "user"][i]) +
+        ic(["home", "grid", "layers", "user"][i]) +
         tx(...names[r]) +
         "</a>",
     )
