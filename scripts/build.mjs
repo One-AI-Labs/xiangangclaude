@@ -3,7 +3,7 @@ import { config, retentionDays, routes, renderPage } from '../server.mjs';
 
 const out = 'dist';
 await mkdir(out, {recursive:true});
-for (const file of ['app.js','pages.js','metrics.js','style.css','pages.css','brand.jpg','computers.jpg','rack.webp','hero.webp']) {
+for (const file of ['app.js','facilities.js','facilities.css','motion.js','pages.js','metrics.js','style.css','pages.css','brand.jpg','computers.jpg','mini.jpg','land.js','globe.js','rack.webp','hero.webp']) {
   await copyFile(file, out+'/'+file);
 }
 for (const route of Object.keys(routes)) {

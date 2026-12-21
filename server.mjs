@@ -12,16 +12,17 @@ export const retentionDays = Number(process.env.LEAD_RETENTION_DAYS || 30);
 if (!Number.isInteger(retentionDays) || retentionDays < 1) throw Error('LEAD_RETENTION_DAYS must be a positive integer');
 export const config = JSON.parse(await readFile(path.join(root, 'config.json'), 'utf8'));
 export const routes = {
-  '/': ['越南岘港，独享出海工位', '了解越南岘港独享设备、本地网络、Claude 账号服务与远程接入。'],
-  '/invest': ['设备投资合作', '了解越南岘港实体设备投资、机房托管、成本及合作流程。'],
+  '/': ['海外实机租赁与设备投资', '了解印尼、越南岘港和美国奥斯汀独享设备、本地网络、Claude 账号服务与远程接入。'],
+  '/invest': ['设备投资合作', '了解印尼、越南岘港和美国奥斯汀实体设备投资、机房托管、成本及合作流程。'],
   '/plans': ['方案与定价', '组合设备与订阅档位，估算预算并申请方案报价。'],
   '/account': ['账号服务', '了解专属账号的适配场景、使用资格与交付方式。'],
-  '/node': ['岘港节点', '了解越南岘港节点的设备部署、网络与租期支持。'],
+  '/node': ['三地机房', '了解印尼、越南岘港和美国奥斯汀节点的设备部署、网络与租期支持。'],
   '/delivery': ['交付流程', '查看从选方案、人工核单到首次远程连接的六个步骤。'],
   '/faq': ['常见问题', '查找租期、续租、费用、远程桌面与账户说明。'],
   '/about': ['关于我们', '了解 爱老师 的服务理念与业务范围。'],
   '/contact': ['联系入驻', '提交咨询、合作、渠道代理或设备批量采购需求。'],
   '/developer': ['开发者接入', '查看接入资料与后续开放规划。'],
+  '/download':['远程桌面客户端','按操作系统查看远程桌面客户端接入指引。'],
   '/client': ['客户中心', '了解客户中心开放规划与当前联络方式。'],
   '/privacy': ['隐私说明', '了解咨询线索的信息收集、使用与保存方式。'],
   '/cookies': ['Cookie 与统计说明', '了解网站的语言偏好保存方式、浏览统计和隐私选项。'],
@@ -52,6 +53,7 @@ function normalize(data) {
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100) fail(422,'invalid_quantity');
   const source = field(data.source ?? 'contact',80);
   return {name:field(data.name,80),channel,contact,source,
+    region:data.region===undefined ? null : choice(data.region,['id','vn','us']),
     interest:field(data.interest ?? data.intent,100),
     device:choice(data.device ?? data.plan?.device ?? 'base',['base','advanced']),
     tier:choice(data.tier ?? data.plan?.tier ?? 'none',['none','pro','max','ultra']),

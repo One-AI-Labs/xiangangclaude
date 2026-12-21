@@ -1,7 +1,7 @@
 // A future first-party analytics adapter can subscribe to site:metric.
 // Only route names, selected configuration categories and event names are exposed.
 (() => {
-  const known = new Set(['home','invest','plans','contact','delivery','developer','account','node','client','faq','about','privacy','terms','cookies']);
+  const known = new Set(['home','invest','plans','contact','delivery','developer','account','node','client','download','faq','about','privacy','terms','cookies']);
   const routeFrom = url => {
     const name = (url.hash.slice(1).split('?')[0] || url.pathname.slice(1) || 'home');
     return known.has(name) ? name : 'home';

@@ -1,4 +1,4 @@
-# 爱老师 · 岘港出海节点
+# 爱老师 · 海外实机租赁与设备投资
 
 ## 本地预览
 
@@ -27,31 +27,33 @@
 | 内容 | 维护位置 | 交付或替换依据 |
 | --- | --- | --- |
 | 品牌字标与图形 | brand.jpg、app.js | 工作名 爱老师，最终注册结果由品牌方核定 |
-| 首页主视觉 | rack.webp | 室内机柜与实体设备示意，后续可换经授权的现场照片 |
+| 首页主视觉 | mini.jpg、computers.jpg | 实机外观示意，设备规格以商家核实为准 |
 | 机房与布线场景 | rack.webp | 机房设备示意图，真实设施与机位由运营方核实 |
 | 中英首页、导航与行动按钮 | app.js | 成对维护名称、说明和按钮动词 |
 | 内页、FAQ、服务档位、表单与提示 | pages.js | 成对维护中英文字段与合规提示 |
-| 首页设计令牌及组件 | style.css | 深海底色、青色标签、蓝色主要操作、响应式导航、卡片与按钮 |
+| 首页设计令牌及组件 | style.css | 浅色与深色外观、蓝色租用与绿色投资按钮、响应式导航、轮播与热点 |
 | 内页组件与状态 | pages.css | 设备选项、订阅选项、数量控件、摘要、表单、FAQ 与时间线 |
 | 公共价格数据 | config.json | 商务确认后更新，未知金额使用 null |
 | 页面 SEO、结构化数据与站点地图 | server.mjs | 独立路径及元数据，配置 SITE_URL 后生成正式域名链接 |
 
 ## 设计实现
 
-首页介绍位于越南岘港的实体工位，经服务说明进入设备与订阅组合，最终提交带配置的咨询。正文优先中文，保留辅助英文与语言切换。主体用 Inter、系统中文字体与等宽坐标标签，面板、边线及正文颜色集中于 style.css 的 :root。全站共用导航、品牌、深色底面、轮廓图标、蓝色主要操作和可见键盘焦点。客户中心、订单、在线支付与自动对账留待二期。
+首页分为实机租用和设备投资两个入口。租用区与 /plans 共用价格和配置，分享链接仅携带机房、机型、账号档位和台数。投资区按设备参考月租、台数与访客填写的购机价、月支出、出租率及分成比例估算收支。投资咨询带入机房、机型与台数，测算参数仅在当前页面使用。客户中心、在线支付与自动对账留待二期。
+
+机位地球由 globe.js 在浏览器绘制，land.js 为 Natural Earth 陆地数据（经 world-atlas 2.0.2 转为经纬度扫描线，许可见文件头）。只标记印尼（国家级示意）、越南岘港与美国奥斯汀，未接入实时库存。
 
 ## 页面中英文文案对照
 
 | 页面 | English | 中文主张或说明 | English copy |
 | --- | --- | --- | --- |
 | 设备投资 | Hardware investment | 核对设备归属、运营成本和租金结算方式。 | Review ownership, operating costs and rental settlement terms. |
-| 首页 | Home | 在越南岘港，独享一台实体机。 | A dedicated offshore workstation in Da Nang, Vietnam. |
+| 首页 | Home | 海外实机，整机独享 | Your own computer overseas |
 | 产品方案与定价 | Plans & pricing | 选择设备与订阅，估算你的工位成本。 | Choose your hardware and subscription to estimate your workstation costs. |
 | 专属账号服务 | Dedicated accounts | 按使用场景选择订阅服务，每个账号仅供对应客户使用。 | Choose a subscription for your workload. Each account is dedicated to its assigned customer. |
-| 岘港机房与节点 | Da Nang node | 实体设备留在岘港，从自己的桌面连接。 | Physical hardware in Da Nang, accessible from your own desktop. |
+| 海外机房与节点 | Overseas locations | 从自己的桌面连接印尼、越南岘港或美国奥斯汀的实体设备。 | Computers in Indonesia, Da Nang and Austin, accessible from your own desktop. |
 | 交付流程 | How delivery works | 从选择方案到首次接入，逐步核对每一项交付内容。 | From configuration to first connection, know what to check at each step. |
 | 常见问题 | Frequently asked questions | 了解租期、费用、账号与远程接入。 | Answers about rental terms, pricing, accounts and remote access. |
-| 关于岘港节点 | About 爱老师 | 为需要长期独享海外工作环境的个人和团队，提供从设备到接入的服务。 | Dedicated overseas workspaces for individuals and teams, from hardware to remote access. |
+| 关于爱老师 | About 爱老师 | 为需要长期独享海外工作环境的个人和团队，提供从设备到接入的服务。 | Dedicated overseas workspaces for individuals and teams, from hardware to remote access. |
 | 联系入驻 | Contact & onboarding | 告诉我们你的使用场景，我们会据此核对设备、档期和服务范围。 | Tell us about your workload so we can check hardware, availability and service scope. |
 | 开发者接入 | Developer access | 批量接入与控制台正在规划中。现阶段通过交付顾问领取远程连接指引。 | Batch provisioning and console access are planned. For now, your advisor provides remote connection instructions. |
 | 客户中心 | Customer center | 订单、租期与连接资料将在客户中心统一管理。 | Order details, rental terms and connection information will be available here. |

@@ -40,14 +40,14 @@
 .nx-page p,
 .nx-page dd,
 .nx-page li {
-  color: #535964;
+  color: var(--muted);
 }
 .nx-breadcrumb {
   display: flex;
   align-items: center;
   gap: 12px;
   font-size: 12px;
-  color: #686d75;
+  color: var(--muted);
 }
 .nx-breadcrumb a,
 .nx-reading a:not(.nx-button),
@@ -154,9 +154,9 @@
   gap: 14px;
   min-height: 46px;
   padding: 10px 21px;
-  border: 1px solid #d51d35;
+  border: 1px solid var(--blue);
   border-radius: 6px;
-  background: #d51d35;
+  background: var(--blue);
   color: #fff;
   line-height: 1.45;
   font-weight: 550;
@@ -167,7 +167,7 @@
   text-decoration: none;
 }
 .nx-page .nx-button:hover {
-  background: #b5152a;
+  background: #005bb9;
 }
 .nx-page .nx-button:active {
   transform: translateY(1px);
@@ -182,7 +182,7 @@
   color: var(--ink);
 }
 .nx-page .nx-outline:hover {
-  background: #f1f2f4;
+  background: var(--soft);
 }
 .nx-section > .nx-button,
 .nx-reading > .nx-button,
@@ -226,8 +226,8 @@
   border-color: #54728d;
 }
 .nx-choice:has(input:checked) {
-  border-color: #d51d35;
-  background: #fff6f7;
+  border-color: var(--blue);
+  background: var(--selection);
 }
 .nx-choice:has(input:focus-visible) {
   outline: 2px solid var(--cyan);
@@ -238,7 +238,7 @@
   right: 15px;
   top: 15px;
   margin: 0;
-  accent-color: #d51d35;
+  accent-color: var(--blue);
   width: 17px;
   height: 17px;
   cursor: pointer;
@@ -255,11 +255,11 @@
 .nx-choice-copy span,
 .nx-choice-copy small,
 .nx-note {
-  color: #50545d;
+  color: var(--muted);
   font-size: 13px;
 }
 .nx-choice-copy small {
-  color: #686d75;
+  color: var(--muted);
   font-size: 12px;
 }
 .nx-choice .model-photo {
@@ -395,38 +395,84 @@
   margin-right: 4px;
 }
 .nx-faq {
-  max-width: 920px;
+  counter-reset: questions;
+  display: grid;
+  gap: 12px;
 }
 .nx-faq details {
-  border-bottom: 1px solid var(--line);
+  counter-increment: questions;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  transition:
+    border-color 0.22s,
+    box-shadow 0.24s;
+}
+.nx-faq details:hover {
+  border-color: color-mix(in srgb, var(--blue) 28%, var(--line));
+}
+.nx-faq details[open] {
+  border-color: color-mix(in srgb, var(--blue) 42%, var(--line));
+  box-shadow: 0 18px 44px -32px #0071e347;
 }
 .nx-faq summary {
-  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
   list-style: none;
-  padding: 20px 40px 20px 0;
+  padding: 20px 22px;
   cursor: pointer;
-  color: var(--ink);
-  font-size: 17px;
-  font-weight: 550;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.45;
 }
 .nx-faq summary::-webkit-details-marker {
   display: none;
 }
+.nx-faq summary:before {
+  content: counter(questions, decimal-leading-zero);
+  background: var(--selection);
+  color: var(--cyan);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font:
+    600 12px ui-monospace,
+    monospace;
+}
 .nx-faq summary:after {
   content: "+";
-  position: absolute;
-  right: 8px;
-  color: var(--cyan);
-  font-weight: 400;
-  font-size: 22px;
-  line-height: 1.2;
+  display: grid;
+  place-content: center;
+  flex: 0 0 30px;
+  height: 30px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--soft);
+  font: 400 21px/1 system-ui;
+  transition:
+    transform 0.26s var(--ease),
+    background-color 0.26s;
 }
 .nx-faq details[open] summary:after {
-  content: "−";
+  transform: rotate(45deg);
+  background: var(--blue);
+  color: white;
 }
 .nx-faq details p {
-  padding: 0 34px 20px 0;
+  padding: 0 22px 22px 66px;
   max-width: 75ch;
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+@media (max-width: 767px) {
+  .nx-faq summary {
+    padding: 16px;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .nx-faq details p {
+    padding: 0 18px 18px;
+  }
 }
 .nx-end {
   display: flex;
@@ -488,7 +534,7 @@
   border-radius: 6px;
 }
 .nx-field :is(input, select, textarea):focus {
-  border-color: #d51d35;
+  border-color: var(--blue);
 }
 .nx-field textarea {
   resize: vertical;
@@ -660,7 +706,7 @@
   vertical-align: middle;
   margin: 2px 0;
   padding: 2px 6px;
-  border: 1px solid #e2c1c7;
+  border: 1px solid var(--line);
   border-radius: 4px;
   color: var(--cyan);
   white-space: nowrap;
@@ -727,5 +773,7 @@ body .investment-hero + .nx-section .nx-button {
     font-size: 16px;
     max-width: 36em;
   }
-  .investment-hero img { aspect-ratio: 1.8; }
+  .investment-hero img {
+    aspect-ratio: 1.8;
+  }
 }
