@@ -62,12 +62,17 @@
 #regions button {
   font-size: 14px;
   min-height: 40px;
+  padding-inline: clamp(6px, 1vw, 14px);
+  word-break: keep-all;
 }
 #regions .switch-ink {
   background: var(--ink);
 }
 #regions button[aria-pressed="true"] {
   color: var(--bg);
+}
+.place p span {
+  white-space: nowrap;
 }
 .place .pill {
   font-size: 14px;
@@ -207,6 +212,7 @@
   background: #818cf820;
 }
 .site-strip {
+  flex-wrap: wrap;
   border-top: 1px solid #ffffff21;
   padding-top: 20px;
   gap: 10px;
@@ -266,12 +272,12 @@
 .params > div,
 .store-sites {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
-.choices,
-.params > div {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.region-options button:last-child:nth-child(odd),
+.store-sites label:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 #counts {
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -606,6 +612,7 @@
     margin: 10px 17px;
   }
   .place p {
+    text-wrap: balance;
     font-size: 14px;
   }
   .place .pill {
@@ -660,6 +667,10 @@
   }
 }
 @media (max-width: 360px) {
+  html[lang="en"] #regions button {
+    padding-inline: 2px;
+    font-size: 12px;
+  }
   .kpis > span {
     display: grid;
   }

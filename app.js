@@ -85,8 +85,12 @@ function hero() {
 function roleContent(i, models) {
   investor = !!i;
   $("#overview").classList.toggle("hosting", investor);
+  const cities = sites.map(shortSiteName);
+  const eyebrow = investor
+    ? tx("爱老师 · 设备投资合作", "爱老师 · Hardware investment")
+    : `<span>爱老师 · ${cities.slice(0, 2).join(" / ")}</span><span>${cities.slice(2).join(" / ")}</span>`;
   $("#hero-copy").innerHTML =
-    `<p class="eyebrow">${investor ? tx("爱老师 · 设备投资合作", "爱老师 · Hardware investment") : tx("爱老师 · 印尼 / 越南岘港 / 美国奥斯汀", "爱老师 · Indonesia / Da Nang / Austin")}</p>
+    `<p class="eyebrow">${eyebrow}</p>
  <h1>${investor ? tx("出资购机，海外出租", "Fund a rental computer overseas") : tx("海外实机，整机独享", "Your own computer overseas")}</h1>`;
   $("#hero-actions").innerHTML = investor
     ? `<p>${tx("你出资购机，我们负责上架和日常运维。", "You fund the hardware. We handle setup and operations.")}</p><div class="pair">${link("host-earn", "测算设备收益", "Estimate earnings", "pill green")}${link("invest", "查看合作条款", "Investment terms")}</div><small>${tx("设备有空置和折旧风险，费用与分账按合同约定。", "Vacancy and depreciation affect returns. Costs and rent shares depend on your agreement.")}</small>`
@@ -95,14 +99,14 @@ function roleContent(i, models) {
 function highlights(models) {
   const cards = [
     [
-      tx("海外实机 · 两款可选", "Three locations · Two models"),
+      tx("海外实机 · 两款可选", "Five locations · Two models"),
       tx("选一台电脑，\n租期内整机独享。", "One computer,\nall yours."),
       tx(
         "从写作查资料到日常编译，按项目需要选机型。每台电脑独立交付，租期按月计算。",
         "Choose hardware for research, writing or development. Each computer is assigned to one customer.",
       ),
       [
-        tx("三地机房", "Three sites"),
+        tx("五地机房", "Five sites"),
         tx("独享设备", "Dedicated"),
         tx("按月租用", "Monthly"),
       ],
@@ -736,12 +740,12 @@ function draw() {
     const modules = window.homeModules(english);
     $("#content").innerHTML = homepage(modules);
     document.title = tx(
-      "爱老师 · 海外实机租赁与设备投资",
-      "爱老师 · Overseas rentals and hardware investment",
+      "爱老师 · 海外实机租赁与设备托管",
+      "爱老师 · Overseas computer rentals and equipment hosting",
     );
     $("meta[name=description]").content = tx(
-      "印尼、越南岘港、美国奥斯汀独享实体电脑、Claude 专属账号、远程接入与设备投资。",
-      "Dedicated computers in Indonesia, Da Nang and Austin, Claude accounts, remote access and hardware investment.",
+      "提供马来西亚吉隆坡、越南胡志明、越南岘港、越南海防和美国奥斯汀的海外实机租赁与设备托管服务，可选 Claude 专属账号和远程接入。",
+      "Computer rentals and equipment hosting in Kuala Lumpur, Ho Chi Minh City, Da Nang, Hai Phong and Austin, with optional Claude accounts and remote access.",
     );
     bindHome(modules, controller.signal);
     const anchors = routeIds.map((id) => document.getElementById(id));

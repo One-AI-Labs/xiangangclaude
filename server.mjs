@@ -12,11 +12,11 @@ export const retentionDays = Number(process.env.LEAD_RETENTION_DAYS || 30);
 if (!Number.isInteger(retentionDays) || retentionDays < 1) throw Error('LEAD_RETENTION_DAYS must be a positive integer');
 export const config = JSON.parse(await readFile(path.join(root, 'config.json'), 'utf8'));
 export const routes = {
-  '/': ['海外实机租赁与设备投资', '了解印尼、越南岘港和美国奥斯汀独享设备、本地网络、Claude 账号服务与远程接入。'],
-  '/invest': ['设备投资合作', '了解印尼、越南岘港和美国奥斯汀实体设备投资、机房托管、成本及合作流程。'],
+  '/': ['海外实机租赁与设备托管', '提供马来西亚吉隆坡、越南胡志明、越南岘港、越南海防和美国奥斯汀的海外实机租赁与设备托管服务，可选 Claude 专属账号和远程接入。'],
+  '/invest': ['设备投资合作', '了解马来西亚吉隆坡、越南胡志明、越南岘港、越南海防和美国奥斯汀实体设备投资、机房托管、成本及合作流程。'],
   '/plans': ['方案与定价', '组合设备与订阅档位，估算预算并申请方案报价。'],
   '/account': ['账号服务', '了解专属账号的适配场景、使用资格与交付方式。'],
-  '/node': ['三地机房', '了解印尼、越南岘港和美国奥斯汀节点的设备部署、网络与租期支持。'],
+  '/node': ['五地机房', '了解马来西亚吉隆坡、越南胡志明、越南岘港、越南海防和美国奥斯汀节点的设备部署、网络与租期支持。'],
   '/delivery': ['交付流程', '查看从选方案、人工核单到首次远程连接的六个步骤。'],
   '/faq': ['常见问题', '查找租期、续租、费用、远程桌面与账户说明。'],
   '/about': ['关于我们', '了解 爱老师 的服务理念与业务范围。'],
@@ -53,7 +53,7 @@ function normalize(data) {
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100) fail(422,'invalid_quantity');
   const source = field(data.source ?? 'contact',80);
   return {name:field(data.name,80),channel,contact,source,
-    region:data.region===undefined ? null : choice(data.region,['id','vn','us']),
+    region:data.region===undefined ? null : choice(data.region,['my','vn-hcm','vn','vn-hp','us']),
     interest:field(data.interest ?? data.intent,100),
     device:choice(data.device ?? data.plan?.device ?? 'base',['base','advanced']),
     tier:choice(data.tier ?? data.plan?.tier ?? 'none',['none','pro','max','ultra']),
@@ -128,7 +128,7 @@ async function expireLeads() {
 export async function renderPage(route) {
   let html = await readFile(path.join(root,'index.html'),'utf8');
   const [title,desc] = routes[route];
-  const fullTitle = title + ' · 爱老师';
+  const fullTitle = route === '/' ? '爱老师 · ' + title : title + ' · 爱老师';
   const image = process.env.SHARE_IMAGE_PATH || '/rack.webp';
   const social = [
     '<title>'+fullTitle+'</title>',

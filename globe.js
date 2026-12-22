@@ -119,26 +119,49 @@ export function mount(world, signal, sites, initial, choose) {
     ctx.globalAlpha = 1;
     ctx.font = "600 14px system-ui";
     ctx.textBaseline = "middle";
+    // Keep nearby city labels separate even when the globe is zoomed out.
+    const visible = [];
     for (const pin of pins) {
       const [x, y, z] = project(pin.coords);
       pin.hit = null;
       if (z <= 0 || x < 0 || x > w || y < 0 || y > h) continue;
+      const labelWidth = ctx.measureText(pin.label).width + 18;
+      const right = x < cx;
+      const lx = right
+        ? Math.min(w - labelWidth - 4, x + 24)
+        : Math.max(4, x - labelWidth - 24);
+      pin.hit = { x, y, lx, ly: y - 13, labelWidth, right };
+      visible.push(pin);
+    }
+    visible.sort((a, b) => a.hit.y - b.hit.y);
+    let bottom = 4;
+    for (const { hit } of visible) {
+      hit.ly = Math.max(hit.ly, bottom);
+      bottom = hit.ly + 31;
+    }
+    let top = h - 30;
+    for (const pin of visible.reverse()) {
+      pin.hit.ly = Math.min(pin.hit.ly, top);
+      top = pin.hit.ly - 31;
+      const { x, y, lx, ly, labelWidth, right } = pin.hit;
       const selected = pin.id === active?.id || !active;
       const rgb = selected ? "67,240,187" : "136,182,255";
-      circle(x, y, 17, "rgba(" + rgb + ",.2)");
-      circle(x, y, 9, "rgba(" + rgb + ",.5)");
-      circle(x, y, 5, selected ? "#caffef" : "#d3e2ff");
-      const labelWidth = ctx.measureText(pin.label).width + 18;
-      const lx = Math.min(w - labelWidth - 4, Math.max(4, x - labelWidth / 2));
-      const ly = pin.id === "id" ? y + 16 : y - 42;
+      ctx.strokeStyle = "rgba(" + rgb + ",.8)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(right ? lx : lx + labelWidth, ly + 13);
+      ctx.stroke();
+      circle(x, y, 10, "rgba(" + rgb + ",.2)");
+      circle(x, y, 6, "rgba(" + rgb + ",.5)");
+      circle(x, y, 3.5, selected ? "#caffef" : "#d3e2ff");
       ctx.beginPath();
       ctx.roundRect(lx, ly, labelWidth, 26, 9);
       ctx.fillStyle = "#06162de0";
       ctx.fill();
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = pin.id === active?.id ? "#43f0bb" : "#fff";
       ctx.textAlign = "center";
       ctx.fillText(pin.label, lx + labelWidth / 2, ly + 13);
-      pin.hit = { x, y, lx, ly, labelWidth };
     }
     button("magnify").value = zoom;
     button("plus").disabled = zoom >= 3;
@@ -153,12 +176,19 @@ export function mount(world, signal, sites, initial, choose) {
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left,
       y = e.clientY - rect.top;
-    return pins.find(
-      ({ hit: h }) =>
-        h &&
-        (Math.hypot(x - h.x, y - h.y) < 16 ||
-          (x >= h.lx && x < h.lx + h.labelWidth && y >= h.ly && y < h.ly + 26)),
-    );
+    let nearest, distance = 16;
+    for (const pin of pins) {
+      const h = pin.hit;
+      if (!h) continue;
+      if (x >= h.lx && x < h.lx + h.labelWidth && y >= h.ly && y < h.ly + 26)
+        return pin;
+      const d = Math.hypot(x - h.x, y - h.y);
+      if (d < distance) {
+        nearest = pin;
+        distance = d;
+      }
+    }
+    return nearest;
   }
   canvas.onpointerup = (e) => {
     if (drag && Math.hypot(e.clientX - drag[0], e.clientY - drag[1]) < 6) {

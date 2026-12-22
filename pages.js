@@ -5,14 +5,14 @@
     download: [
       "远程桌面客户端",
       "Remote desktop client",
-      "按交付指引连接印尼、越南岘港或美国奥斯汀的实机。",
-      "Connect to your computer in Indonesia, Da Nang or Austin using the handover guide.",
+      "按交付指引连接马来西亚吉隆坡、越南胡志明、越南岘港、越南海防或美国奥斯汀的实机。",
+      "Connect to your computer in Kuala Lumpur, Ho Chi Minh City, Da Nang, Hai Phong or Austin using the handover guide.",
     ],
     invest: [
       "设备投资合作",
       "Hardware investment",
-      "你可以出资购买电脑，放在印尼、越南岘港或美国奥斯汀的机房出租。具体机型、费用和租金分配方式，在采购前由双方商定。",
-      "Considering funding hardware for rental in Indonesia, Da Nang or Austin? Review ownership, running costs and rental settlement terms.",
+      "你可以出资购买电脑，放在马来西亚吉隆坡、越南胡志明、越南岘港、越南海防或美国奥斯汀的机房出租。具体机型、费用和租金分配方式，在采购前由双方商定。",
+      "Considering funding hardware for rental in Kuala Lumpur, Ho Chi Minh City, Da Nang, Hai Phong or Austin? Review ownership, running costs and rental settlement terms.",
     ],
     plans: [
       "产品方案与定价",
@@ -29,8 +29,8 @@
     node: [
       "海外机房与节点",
       "Overseas locations",
-      "从自己的桌面连接印尼、越南岘港或美国奥斯汀的实体设备。",
-      "Computers in Indonesia, Da Nang and Austin, accessible from your own desktop.",
+      "从自己的桌面连接马来西亚吉隆坡、越南胡志明、越南岘港、越南海防或美国奥斯汀的实体设备。",
+      "Computers in Kuala Lumpur, Ho Chi Minh City, Da Nang, Hai Phong and Austin, accessible from your own desktop.",
     ],
     delivery: [
       "交付流程",
@@ -322,7 +322,7 @@
           `<label class="nx-choice nx-tier"><input type="radio" name="nx-tier" value="${x[0]}" ${selection.tier === x[0] ? "checked" : ""}><span class="nx-choice-copy"><b>${label(x)} ${x[0] === "max" ? '<small class="nx-pick">' + t("团队推荐", "Team pick") + "</small>" : ""}</b><span>${desc(x)}</span></span></label>`,
       )
       .join("");
-    return `<div class="nx-config"><div><fieldset><legend>${t("选择机房", "Select a facility")}</legend><div class="store-sites">${sites.map((s) => `<label><input type="radio" name="nx-region" value="${s.id}" ${s.id === selection.region ? "checked" : ""}>${siteLabel(s)}</label>`).join("")}</div></fieldset><fieldset><legend>${t("选择实体设备", "Select hardware")}</legend><div class="nx-options">${deviceChoices}</div></fieldset>
+    return `<div class="nx-config"><div><fieldset><legend>${t("选择机房", "Select a facility")}</legend><div class="store-sites">${sites.map((s) => `<label><input type="radio" name="nx-region" value="${s.id}" ${s.id === selection.region ? "checked" : ""}>${siteButtonLabel(s)}</label>`).join("")}</div></fieldset><fieldset><legend>${t("选择实体设备", "Select hardware")}</legend><div class="nx-options">${deviceChoices}</div></fieldset>
       <fieldset><legend>${t("选择账号服务", "Select account service")}</legend><div class="nx-options">${tierChoices}</div></fieldset>
       <div class="nx-quantity"><label for="nx-qty">${t("设备数量", "Device quantity")}</label><div><button type="button" data-count="-1" aria-label="${t("减少一台", "Remove one device")}">−</button><input id="nx-qty" type="number" min="1" max="100" step="1" value="${selection.quantity}"><button type="button" data-count="1" aria-label="${t("增加一台", "Add one device")}">+</button></div></div></div>
       <aside class="nx-summary" aria-live="polite" id="nx-summary"></aside></div>`;
@@ -404,14 +404,14 @@
   function about() {
     return (
       group(
-        "三地机房，整机独享",
-        "Dedicated workstations in three locations",
-        `<p class="nx-intro">${t("爱老师将设备部署在印尼、越南岘港和美国奥斯汀，把实体设备、本地网络和远程桌面组合成一套可按月租用的工作环境。个人创作者、开发者和团队可以按项目需要选择设备与账号服务。", "爱老师 brings hardware, local connectivity and remote desktop access together in Indonesia, Da Nang and Austin. Creators, developers and teams can configure a monthly workspace around their projects.")}</p>`,
+        "五地机房，整机独享",
+        "Dedicated workstations in five locations",
+        `<p class="nx-intro">${t("爱老师将设备部署在马来西亚吉隆坡、越南胡志明、越南岘港、越南海防和美国奥斯汀，把实体设备、本地网络和远程桌面组合成一套可按月租用的工作环境。个人创作者、开发者和团队可以按项目需要选择设备与账号服务。", "爱老师 brings hardware, local connectivity and remote desktop access together in Kuala Lumpur, Ho Chi Minh City, Da Nang, Hai Phong and Austin. Creators, developers and teams can configure a monthly workspace around their projects.")}</p>`,
       ) +
       group(
         "服务原则",
         "Our service principles",
-        `<div class="nx-grid three">${card(t("整机独享", "Dedicated hardware"), t("租期内，分配给你的实体设备由你独立使用。", "Your assigned physical machine is dedicated to you throughout the rental term."))}${card(t("交付可核对", "Verifiable handover"), t("在首次接入时核对机型、内存和租期。", "Check your model, memory and rental dates at first login."))}${card(t("服务边界清晰", "Defined scope"), t("在付款前确认配置、费用、运维和续租安排。", "Confirm specifications, fees, maintenance and renewal arrangements before payment."))}</div>${cta("node", t("了解三地机房", "Explore the node"))}`,
+        `<div class="nx-grid three">${card(t("整机独享", "Dedicated hardware"), t("租期内，分配给你的实体设备由你独立使用。", "Your assigned physical machine is dedicated to you throughout the rental term."))}${card(t("交付可核对", "Verifiable handover"), t("在首次接入时核对机型、内存和租期。", "Check your model, memory and rental dates at first login."))}${card(t("服务边界清晰", "Defined scope"), t("在付款前确认配置、费用、运维和续租安排。", "Confirm specifications, fees, maintenance and renewal arrangements before payment."))}</div>${cta("node", t("了解五地机房", "Explore facilities"))}`,
       )
     );
   }
@@ -927,6 +927,8 @@ USER=&lt;assigned-user&gt;</code></pre><button class="nx-button nx-outline" type
       if (options.size) history.replaceState(history.state, "", "#plans");
     }
     if (route === "contact") {
+      if (options.get("interest") === "consultation" && siteById(options.get("region")))
+        selection.region = options.get("region");
       if (receipt && !get("nx-lead") && !document.querySelector(".nx-receipt"))
         receipt = "";
       const i = new URLSearchParams(location.hash.split("?")[1] || "").get(

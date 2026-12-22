@@ -1,15 +1,29 @@
-// Indonesia is a country-level marker. No precise facility addresses are published.
+// Coordinates represent cities, not precise facility addresses.
 const sites = [
   {
-    id: "id",
-    flag: "🇮🇩",
-    name: ["印尼", "Indonesia"],
-    map: ["印尼", "Indonesia"],
-    point: [117, -2],
-    area: ["东南亚 · 印度尼西亚", "Southeast Asia · Indonesia"],
+    id: "my",
+    flag: "🇲🇾",
+    name: ["马来西亚吉隆坡", "Kuala Lumpur, Malaysia"],
+    map: ["吉隆坡", "Kuala Lumpur"],
+    point: [101.69, 3.14],
+    timeZone: "Asia/Kuala_Lumpur",
+    area: ["东南亚 · 马来西亚", "Southeast Asia · Malaysia"],
     text: [
-      "按国家标示位置。具体城市、网络和可用机位请在签约前确认。",
-      "Country-level marker. Check city, connectivity and availability with your advisor.",
+      "吉隆坡机房提供实机租赁与设备托管。可向顾问确认可用机型、网络和交付时间。",
+      "Ask about computer rentals and hosting in Kuala Lumpur, including models, connectivity and setup dates.",
+    ],
+  },
+  {
+    id: "vn-hcm",
+    flag: "🇻🇳",
+    name: ["越南胡志明", "Ho Chi Minh City, Vietnam"],
+    map: ["胡志明", "Ho Chi Minh City"],
+    point: [106.63, 10.82],
+    timeZone: "Asia/Ho_Chi_Minh",
+    area: ["东南亚 · 越南南部", "Southeast Asia · Southern Vietnam"],
+    text: [
+      "位于越南南部的胡志明市。可咨询实机月租、设备托管和远程接入安排。",
+      "Ask about monthly rentals, hosting and remote access in Ho Chi Minh City, southern Vietnam.",
     ],
   },
   {
@@ -18,6 +32,7 @@ const sites = [
     name: ["越南岘港", "Da Nang, Vietnam"],
     map: ["岘港", "Da Nang"],
     point: [108.2, 16.05],
+    timeZone: "Asia/Ho_Chi_Minh",
     area: ["东南亚 · 越南中部", "Southeast Asia · Central Vietnam"],
     text: [
       "位于越南中部的岘港市。实体电脑部署在室内机房，可按月租用或洽谈购机托管。",
@@ -25,7 +40,21 @@ const sites = [
     ],
   },
   {
+    id: "vn-hp",
+    flag: "🇻🇳",
+    name: ["越南海防", "Hai Phong, Vietnam"],
+    map: ["海防", "Hai Phong"],
+    point: [106.69, 20.86],
+    timeZone: "Asia/Ho_Chi_Minh",
+    area: ["东南亚 · 越南北部", "Southeast Asia · Northern Vietnam"],
+    text: [
+      "位于越南北部的海防市。可咨询机位档期、设备配置和托管费用。",
+      "Ask about availability, hardware options and hosting fees in Hai Phong, northern Vietnam.",
+    ],
+  },
+  {
     id: "us",
+    timeZone: "America/Chicago",
     flag: "🇺🇸",
     name: ["美国奥斯汀", "Austin, USA"],
     map: ["奥斯汀", "Austin"],
@@ -38,19 +67,21 @@ const sites = [
   },
 ];
 const siteName = (s) => tx(...s.name);
+const shortSiteName = (s) => tx(s.name[0], s.map[1]);
+const siteButtonLabel = (s) => s.flag + " " + shortSiteName(s);
 const siteLabel = (s) => s.flag + " " + siteName(s);
 const siteById = (id) => sites.find((s) => s.id === id);
 function locationControls(id) {
-  return `<div id="${id}" class="region-options">${sites.map((s) => `<button type="button" data-site="${s.id}">${siteLabel(s)}</button>`).join("")}</div>`;
+  return `<div id="${id}" class="region-options">${sites.map((s) => `<button type="button" data-site="${s.id}">${siteButtonLabel(s)}</button>`).join("")}</div>`;
 }
 function fleet() {
   return `<section id="fleet" class="band"><div class="shell">
- <div class="split"><div><span class="section-label">${tx("海外机房", "Global facilities")}</span>${title(tx("全球机位分布", "Global locations"), tx("三地可选", "Three locations"))}</div>
- <div class="kpis"><span><b>3</b>${tx("机房", "Sites")}</span><span><b>2</b>${tx("机型", "Models")}</span><span><b>1:1</b>${tx("整机独享", "Dedicated")}</span></div></div>
- <div class="map-row">${tabs("regions", [ic("globe") + tx("全球总览", "Overview"), ...sites.map(siteLabel)])}
+ <div class="split"><div><span class="section-label">${tx("海外机房", "Global facilities")}</span>${title(tx("全球机位分布", "Global locations"), tx("五地可选", "Five locations"))}</div>
+ <div class="kpis"><span><b>${sites.length}</b>${tx("机房", "Sites")}</span><span><b>2</b>${tx("机型", "Models")}</span><span><b>1:1</b>${tx("整机独享", "Dedicated")}</span></div></div>
+ <div class="map-row">${tabs("regions", [ic("globe") + tx("全球总览", "Overview"), ...sites.map(siteButtonLabel)])}
  ${tabs("views", [tx("地图", "Map"), tx("室内机房", "Facility")])}</div>
  <div class="world">
- <canvas aria-label="${tx("可拖动地图，标注印尼、越南岘港和美国奥斯汀", "Draggable globe of Indonesia, Da Nang and Austin")}"></canvas>
+ <canvas aria-label="${tx("可拖动地图，标注马来西亚吉隆坡、越南胡志明、越南岘港、越南海防和美国奥斯汀", "Draggable globe of Kuala Lumpur, Ho Chi Minh City, Da Nang, Hai Phong and Austin")}"></canvas>
  <div class="place" aria-live="polite"></div>
  <div class="tools"><button id="wheel" aria-pressed="false">${tx("滚轮缩放", "Wheel zoom")}</button><input id="magnify" type="range" aria-label="${tx("缩放级别", "Zoom level")}" min="0.75" max="3" step="0.01" value="1">
  ${[
@@ -67,7 +98,7 @@ function fleet() {
  <small>${tx("室内机房示意", "Illustrative facility")}</small></div>
  <div class="bay"><div><b id="bay-site"></b><span>${tx("可咨询月租和设备托管，机型与档期需提前确认。", "Ask about rentals and hosting. Confirm models and availability in advance.")}</span></div>${link("contact?interest=consultation", "咨询机位", "Check availability")}</div>
  <div class="fleet-action"><div>${ic("layers")}<span>${tx("计划购机出租？先选机房，测算每月租金和成本。", "Considering an investment? Choose a site and model rental income and costs.")}</span></div>${link("host-earn", "测算设备收益", "Estimate earnings")}</div>
- <div class="site-times"><div><span class="section-label">${ic("clock")}${tx("当地时间", "Local time")}</span><h3>${tx("三地机房时差", "Compare local times")}</h3><p>${tx("安排远程交付时，请与顾问确认当地日期和时间。印尼横跨三个时区，这里按西部、中部、东部依次显示。", "Confirm the local date and time when scheduling setup. Indonesian times are shown from west to east.")}</p></div>
+ <div class="site-times"><div><span class="section-label">${ic("clock")}${tx("当地时间", "Local time")}</span><h3>${tx("五地机房时差", "Compare local times")}</h3><p>${tx("安排远程交付时，请与顾问确认当地日期和时间。", "Confirm the local date and time when scheduling setup.")}</p></div>
  <div class="clock-list"><div><span>${tx("机房地区", "Location")}</span><span>${tx("当地时间 · 每分钟更新", "Local time · Updated every minute")}</span></div>${sites.map((s) => `<button data-site="${s.id}"><span>${siteLabel(s)}</span><span class="local-time"></span></button>`).join("")}</div>
  </div>
  </div></section>`;
@@ -125,11 +156,11 @@ function fund({ models }) {
   ];
   return `<section id="host-earn" class="band" aria-labelledby="invest-title"><div class="shell invest-panel">
  <div class="funding"><div class="invest-copy">
- <div class="invest-labels"><span>${ic("layers")}${tx("海外设备投资计划", "Overseas hardware investment")}</span><span>${tx("三地机房托管", "Three locations")}</span></div>
+ <div class="invest-labels"><span>${ic("layers")}${tx("海外设备投资计划", "Overseas hardware investment")}</span><span>${tx("五地机房托管", "Five locations")}</span></div>
  <h2 id="invest-title">${tx("出资购置电脑，<br>交给海外机房出租。", "Fund a computer.<br>Host it overseas.")}</h2>
  <p>${tx("你选择机房、机型和台数，爱老师负责设备部署、招租和日常运维。购机前，先算清出租收入和每月开销。", "Choose a site and hardware. We arrange installation, leasing and day-to-day operations. Estimate costs and rent before purchasing.")}</p>
  <ul>${benefits.map(([icon, zh, en, text, detail]) => `<li><span>${ic(icon)}</span><div><strong>${tx(zh, en)}</strong><p>${tx(text, detail)}</p></div></li>`).join("")}</ul>
- <div class="site-strip">${ic("globe")} ${sites.map(siteLabel).join("　")}</div>
+ <div class="site-strip">${ic("globe")} ${sites.map((s) => `<span>${siteButtonLabel(s)}</span>`).join("")}</div>
  </div>
  <div class="budget" data-delay="120"><div class="budget-title"><h3>${tx("测算月收益与回本周期", "Monthly income and payback")}</h3><span>USD</span></div>
  <div id="location-note"></div>
@@ -148,27 +179,17 @@ function fund({ models }) {
  </div></section>`;
 }
 function bindClocks(signal, select) {
-  const zones = {
-    id: ["Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura"],
-    vn: ["Asia/Ho_Chi_Minh"],
-    us: ["America/Chicago"],
-  };
   const clocks = $$(".clock-list button").map((button) => {
     const id = button.dataset.site;
     button.onclick = () => select(id);
-    const formatters = zones[id].map(
-      (timeZone) =>
-        new Intl.DateTimeFormat("en-GB", {
-          timeZone,
-          hour: "2-digit",
-          minute: "2-digit",
-          hourCycle: "h23",
-        }),
-    );
-    return (now) =>
-      (button.querySelector(".local-time").textContent = formatters
-        .map((f) => f.format(now))
-        .join(" / "));
+    const formatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone: siteById(id).timeZone,
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    });
+    const time = button.querySelector(".local-time");
+    return (now) => (time.textContent = formatter.format(now));
   });
   let timer;
   function tick() {
@@ -185,10 +206,15 @@ function bindFacilities(modules, signal) {
   let map,
     focus = siteById(selection.region),
     overview = true;
+  const cities = sites.map((s) => `<span>${shortSiteName(s)}</span>`);
+  const overviewText = tx(
+    cities.join("、") + "。选择城市查看租用方案。",
+    "Choose a city to explore rentals in " + cities.slice(0, -1).join(", ") + " or " + cities.at(-1) + ".",
+  );
   function showSite(site) {
     const place = $(".place");
-    place.innerHTML = `<p>${site ? tx(...site.area) : "ASIA · NORTH AMERICA"}</p><h3>${site ? siteLabel(site) : tx("三地机房", "Our facilities")}</h3>
-   <p>${site ? tx(...site.text) : tx("印尼、越南岘港、美国奥斯汀。选择地区，查看机房位置和租用方案。", "Choose a location in Indonesia, Da Nang or Austin to explore rental options.")}</p>
+    place.innerHTML = `<p>${site ? tx(...site.area) : "ASIA · NORTH AMERICA"}</p><h3>${site ? siteButtonLabel(site) : tx("五地机房", "Our facilities")}</h3>
+   <p>${site ? tx(...site.text) : overviewText}</p>
    ${link("store", site ? "选购此地机位" : "选购实机", site ? "Configure here" : "Configure", "pill")}${link("node", "机房详情", "Facilities")}`;
     rise(place, 6, 1, 220);
   }
@@ -196,7 +222,7 @@ function bindFacilities(modules, signal) {
     const site = siteById(id);
     if (!site) return;
     focus = site;
-    $("#sample-site").textContent = siteName(site);
+    $("#sample-site").textContent = shortSiteName(site);
     $("#bay-site").textContent = siteLabel(site);
     $(".bay a").href = "#contact?interest=consultation&region=" + id;
     selection.region = investment.region = id;

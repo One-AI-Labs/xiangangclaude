@@ -1,4 +1,4 @@
-# 爱老师 · 海外实机租赁与设备投资
+# 爱老师 · 海外实机租赁与设备托管
 
 ## 本地预览
 
@@ -40,7 +40,7 @@
 
 首页分为实机租用和设备投资两个入口。租用区与 /plans 共用价格和配置，分享链接仅携带机房、机型、账号档位和台数。投资区按设备参考月租、台数与访客填写的购机价、月支出、出租率及分成比例估算收支。投资咨询带入机房、机型与台数，测算参数仅在当前页面使用。客户中心、在线支付与自动对账留待二期。
 
-机位地球由 globe.js 在浏览器绘制，land.js 为 Natural Earth 陆地数据（经 world-atlas 2.0.2 转为经纬度扫描线，许可见文件头）。只标记印尼（国家级示意）、越南岘港与美国奥斯汀，未接入实时库存。
+机位地球由 globe.js 在浏览器绘制，land.js 为 Natural Earth 陆地数据（经 world-atlas 2.0.2 转为经纬度扫描线，许可见文件头）。按城市标记马来西亚吉隆坡、越南胡志明、越南岘港、越南海防与美国奥斯汀，未接入实时库存。
 
 ## 页面中英文文案对照
 
@@ -50,7 +50,7 @@
 | 首页 | Home | 海外实机，整机独享 | Your own computer overseas |
 | 产品方案与定价 | Plans & pricing | 选择设备与订阅，估算你的工位成本。 | Choose your hardware and subscription to estimate your workstation costs. |
 | 专属账号服务 | Dedicated accounts | 按使用场景选择订阅服务，每个账号仅供对应客户使用。 | Choose a subscription for your workload. Each account is dedicated to its assigned customer. |
-| 海外机房与节点 | Overseas locations | 从自己的桌面连接印尼、越南岘港或美国奥斯汀的实体设备。 | Computers in Indonesia, Da Nang and Austin, accessible from your own desktop. |
+| 海外机房与节点 | Overseas locations | 从自己的桌面连接马来西亚吉隆坡、越南胡志明、越南岘港、越南海防或美国奥斯汀的实体设备。 | Computers in Kuala Lumpur, Ho Chi Minh City, Da Nang, Hai Phong and Austin, accessible from your own desktop. |
 | 交付流程 | How delivery works | 从选择方案到首次接入，逐步核对每一项交付内容。 | From configuration to first connection, know what to check at each step. |
 | 常见问题 | Frequently asked questions | 了解租期、费用、账号与远程接入。 | Answers about rental terms, pricing, accounts and remote access. |
 | 关于爱老师 | About 爱老师 | 为需要长期独享海外工作环境的个人和团队，提供从设备到接入的服务。 | Dedicated overseas workspaces for individuals and teams, from hardware to remote access. |
